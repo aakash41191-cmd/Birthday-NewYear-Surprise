@@ -1,126 +1,168 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>For My Qtpie ❤️</title>
-
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- overflow:hidden;
- font-family:Georgia,serif;
- background:linear-gradient(135deg,#160c32,#482052,#102c55);
+ background:radial-gradient(circle at top,#57316d,#160d31 75%);
  color:white;
+ font-family:Georgia,serif;
+ overflow:hidden;
 }
 .scene{
+ display:none;
  min-height:100vh;
- display:flex;
- flex-direction:column;
- justify-content:center;
+ width:100%;
+ padding:25px;
  align-items:center;
+ justify-content:center;
+ flex-direction:column;
  text-align:center;
- padding:20px;
+ animation:appear 1s ease;
 }
-h1{font-size:clamp(35px,8vw,55px);color:#ffb5d8}
-p{font-size:19px}
-#heart{
- font-size:100px;
- position:relative;
- animation:beat 1.2s infinite;
+.scene.active{display:flex}
+@keyframes appear{
+ from{opacity:0;transform:scale(.94)}
+ to{opacity:1;transform:scale(1)}
 }
-@keyframes beat{
- 50%{transform:scale(1.15)}
-}
-#arrow{
- font-size:65px;
- position:absolute;
- left:-120px;
- top:35%;
- transform:rotate(0deg);
-}
+h1{font-size:clamp(35px,8vw,55px);color:#ffb9dc}
+p{font-size:19px;line-height:1.6;max-width:480px}
 button{
+ padding:14px 27px;
+ margin-top:25px;
  border:0;
- padding:14px 30px;
  border-radius:30px;
- background:#ff91c7;
- color:#35143d;
+ background:#ff9acb;
+ color:#35133d;
  font-size:17px;
  cursor:pointer;
- margin-top:25px;
 }
+.heart{font-size:100px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+#arrow{font-size:55px;position:absolute;left:-70px;top:20px}
+#target{position:relative}
 .particle{
  position:fixed;
  pointer-events:none;
  font-size:25px;
- animation:rise 3s forwards;
+ animation:burst 2s forwards;
 }
-@keyframes rise{
- to{transform:translateY(-400px) rotate(360deg);opacity:0}
+@keyframes burst{
+ to{transform:translate(var(--x),var(--y)) scale(.5);opacity:0}
 }
-#message{opacity:0;transition:2s}
 </style>
 </head>
-
 <body>
-<div class="scene">
+
+<section class="scene active" id="s1">
  <h1>For My Qtpie 🦋</h1>
  <p>A little surprise is waiting for you...</p>
+ <div class="heart">💗</div>
+ <button onclick="next(2)">Open Your Surprise ❤️</button>
+</section>
 
- <div style="position:relative;width:220px;height:160px">
+<section class="scene" id="s2">
+ <h1>Something special...</h1>
+ <p>Sometimes one little moment can create a thousand feelings.</p>
+ <div id="target">
   <div id="arrow">➶</div>
-  <div id="heart">❤️</div>
+  <div class="heart" id="hit">❤️</div>
  </div>
+ <button onclick="hitHeart()">Make a Wish ✨</button>
+</section>
 
- <button id="start" onclick="startAnimation()">
- Open Your Surprise 💗
- </button>
+<section class="scene" id="s3">
+ <h1>Magic is everywhere! 🦋</h1>
+ <div class="heart">🦋</div>
+ <p>Just like butterflies, beautiful memories make life magical.</p>
+ <button onclick="next(4)">Continue 💗</button>
+</section>
 
- <div id="message">
-  <h1>You're Magical! 🦋</h1>
-  <p>And this little world is made just for you.</p>
-  <button onclick="alert('Our beautiful journey begins! ❤️')">
- Let's Begin ✨
-  </button>
- </div>
-</div>
+<section class="scene" id="s4">
+ <h1>Happy Birthday Qtpie! 🎂</h1>
+ <div class="heart">🎂</div>
+ <p>May your smile shine brighter than every star and your dreams become reality.</p>
+ <button onclick="next(5)">Our Memories 📸</button>
+</section>
+
+<section class="scene" id="s5">
+ <h1>Our Little Memories 💌</h1>
+ <p>Some moments are unforgettable because of the person we share them with.</p>
+ <h2>Ready for a few questions?</h2>
+ <button onclick="next(6)">Let's Go ❤️</button>
+</section>
+
+<section class="scene" id="s6">
+ <h1>Memory Question 💗</h1>
+ <h2 id="question">What is your favourite memory with me?</h2>
+ <input id="answer" placeholder="Write your answer..."
+ style="padding:14px;border:0;border-radius:15px;width:85%;max-width:350px">
+ <button onclick="nextQuestion()">Next Question ✨</button>
+</section>
+
+<section class="scene" id="s7">
+ <h1>Happy New Year 2027! 🎆</h1>
+ <div class="heart">🎇</div>
+ <p>New year, new memories, new dreams. May this year bring you endless happiness.</p>
+ <button onclick="next(8)">One Last Surprise 💌</button>
+</section>
+
+<section class="scene" id="s8">
+ <h1>For You, Qtpie ❤️</h1>
+ <div class="heart">💖</div>
+ <p>No matter how many pages life turns, I hope we keep creating beautiful memories.</p>
+ <h2>Stay magical, Qtpie! 🦋</h2>
+ <button onclick="next(1)">Replay Our Story ↻</button>
+</section>
 
 <script>
-function startAnimation(){
+let current=1;
+function next(n){
+ document.getElementById("s"+current).classList.remove("active");
+ current=n;
+ document.getElementById("s"+current).classList.add("active");
+}
+function hitHeart(){
  const arrow=document.getElementById("arrow");
- const heart=document.getElementById("heart");
- const message=document.getElementById("message");
- document.getElementById("start").style.display="none";
-
  arrow.animate([
-  {left:"-120px",transform:"rotate(0deg)"},
-  {left:"80px",transform:"rotate(0deg)"}
- ],{duration:1100,fill:"forwards",easing:"ease-in"});
-
+  {left:"-70px"},
+  {left:"80px"}
+ ],{duration:900,fill:"forwards"});
  setTimeout(()=>{
-  heart.style.display="none";
-  arrow.style.display="none";
-
+  const heart=document.getElementById("hit");
+  heart.style.visibility="hidden";
   for(let i=0;i<35;i++){
-   const p=document.createElement("div");
+   let p=document.createElement("div");
    p.className="particle";
    p.innerText="💗";
    p.style.left="50%";
    p.style.top="45%";
-   p.style.animationDelay=(Math.random()*.5)+"s";
-   p.style.transform=`translate(${Math.random()*300-150}px,${Math.random()*200-100}px)`;
+   p.style.setProperty("--x",(Math.random()*400-200)+"px");
+   p.style.setProperty("--y",(Math.random()*400-200)+"px");
    document.body.appendChild(p);
-
-   setTimeout(()=>{
-    p.innerText="🦋";
-   },900);
-   setTimeout(()=>p.remove(),3000);
+   setTimeout(()=>p.innerText="🦋",400);
+   setTimeout(()=>p.remove(),2000);
   }
-
-  message.style.opacity=1;
- },1150);
+  setTimeout(()=>next(3),1700);
+ },950);
+}
+let qi=0;
+const qs=[
+ "What is your favourite memory with me?",
+ "Which moment made you smile the most?",
+ "If we could relive one day, which would it be?",
+ "What is one thing you want us to do together this year?"
+];
+function nextQuestion(){
+ qi++;
+ if(qi>=qs.length){next(7);return;}
+ document.getElementById("question").innerText=qs[qi];
+ document.getElementById("answer").value="";
 }
 </script>
 </body>
