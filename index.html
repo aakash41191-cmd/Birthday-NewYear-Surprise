@@ -4,865 +4,405 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17102f">
 <title>For My Qtpie ❤️</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,serif;color:white;background:#17102f}
+
+.scene{
+ position:fixed;inset:0;display:none;
+ width:100%;height:100%;overflow:hidden;
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ padding:22px;
+ background:
+ radial-gradient(circle at 15% 15%,#7655a8,transparent 42%),
+ radial-gradient(circle at 85% 80%,#b64f91,transparent 45%),
+ linear-gradient(135deg,#11132f,#30204e,#542b65);
+}
+.scene.active{display:flex;animation:fadeIn .8s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+h1{
+ font-size:clamp(2.1rem,7vw,4rem);
+ color:#ffe4f5;text-shadow:0 0 20px #ff7bc8;
+ margin:12px 0
+}
+h2{font-size:clamp(1.3rem,5vw,2.3rem);color:#d8dfff;margin:12px}
+p{
+ max-width:650px;font-size:clamp(1rem,3vw,1.25rem);
+ line-height:1.7;color:#fff0fa;margin:9px auto
+}
+button{
+ position:relative;z-index:10;
+ border:1px solid white;border-radius:40px;
+ padding:14px 27px;margin-top:22px;
+ color:white;font-size:1rem;font-family:inherit;
+ background:linear-gradient(120deg,#f36bb8,#8879ef);
+ box-shadow:0 0 18px #e779c9;cursor:pointer;
+}
+button:active{transform:scale(.94)}
+button:disabled{opacity:.5}
+
+.heart{
+ font-size:clamp(75px,18vw,115px);
+ filter:drop-shadow(0 0 22px #ff69bd);
+ animation:beat 1.4s infinite
+}
+@keyframes beat{50%{transform:scale(1.13)}}
+
+.small{
+ color:#e7d9ff;font-size:.85rem;
+ letter-spacing:2px;text-transform:uppercase
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    font-family: Georgia, serif;
-    background: #100d2b;
-    color: white;
+#target{
+ position:relative;width:300px;height:160px;
+ display:flex;align-items:center;justify-content:center
+}
+#arrow{
+ position:absolute;left:-90px;top:50px;
+ font-size:55px;z-index:3;
+ transition:left 1.1s cubic-bezier(.5,0,.2,1)
+}
+#target.shooting #arrow{left:110px}
+#heartTarget{font-size:100px;transition:transform .2s}
+#target.shooting #heartTarget{transform:scale(1.2)}
+
+.burst{
+ position:fixed;z-index:30;pointer-events:none;
+ font-size:26px;
+ animation:burst 1.5s ease-out forwards
+}
+@keyframes burst{
+ to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5)}
+}
+.butterfly{
+ position:fixed;z-index:20;pointer-events:none;
+ font-size:30px;
+ animation:fly 6s ease-in-out forwards
+}
+@keyframes fly{
+ 0%{opacity:0;transform:translate(0,0) scale(.5)}
+ 15%{opacity:1}
+ 100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(360deg) scale(1.4)}
 }
 
-.scene {
-    display: none;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    min-height: 100dvh;
-    overflow: hidden;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 25px;
-    background:
-      radial-gradient(circle at 20% 20%, #604b9b 0%, transparent 40%),
-      radial-gradient(circle at 80% 80%, #bd659d 0%, transparent 40%),
-      linear-gradient(135deg, #11102e, #30204e, #612d62);
+.gallery{
+ display:grid;grid-template-columns:repeat(2,minmax(100px,160px));
+ gap:12px;margin:15px
 }
-
-.scene.active {
-    display: flex;
-    animation: fadeIn 1s ease;
+.gallery img{
+ width:100%;height:125px;object-fit:cover;
+ border:4px solid white;border-radius:12px;
+ box-shadow:0 0 15px #f48bc9
 }
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+.letter{
+ max-width:620px;width:95%;
+ max-height:55vh;overflow:auto;
+ padding:22px;border:1px solid #ffc7eb;
+ border-radius:20px;background:#ffffff13;
+ box-shadow:0 0 25px #d36ebc
 }
+.letter p{font-size:1.05rem}
 
-h1 {
-    font-size: clamp(2rem, 7vw, 4rem);
-    color: #ffe0f2;
-    text-shadow: 0 0 20px #ff7fc9;
-    margin-bottom: 20px;
+#fireworks{
+ position:absolute;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:0
 }
+#s7>*:not(canvas){z-index:2}
 
-h2 {
-    color: #ffd1ed;
-    font-size: clamp(1.4rem, 5vw, 2.5rem);
-    margin: 15px;
-}
-
-p {
-    font-size: clamp(1rem, 3vw, 1.35rem);
-    max-width: 650px;
-    line-height: 1.7;
-    color: #fff0fa;
-    margin: 12px auto;
-}
-
-button {
-    border: 1px solid #ffd5ed;
-    border-radius: 35px;
-    padding: 14px 28px;
-    margin-top: 25px;
-    background: linear-gradient(135deg, #ff80c5, #a58aff);
-    color: white;
-    font-size: 1rem;
-    cursor: pointer;
-    box-shadow: 0 0 20px #e77bc9;
-    transition: .3s;
-}
-
-button:active {
-    transform: scale(.95);
-}
-
-.heart {
-    font-size: 100px;
-    filter: drop-shadow(0 0 20px #ff5ebc);
-    animation: heartbeat 1s infinite;
-}
-
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-}
-
-#target {
-    position: relative;
-    width: 300px;
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#arrow {
-    position: absolute;
-    left: -100px;
-    top: 55px;
-    font-size: 55px;
-    z-index: 3;
-    transform: rotate(0deg);
-}
-
-#heartTarget {
-    font-size: 100px;
-    filter: drop-shadow(0 0 20px #ff62bd);
-}
-
-.arrow-hit {
-    animation: arrowHit 1.2s ease-in forwards;
-}
-
-@keyframes arrowHit {
-    0% { left: -100px; }
-    80% { left: 110px; }
-    100% { left: 110px; }
-}
-
-.burst {
-    position: fixed;
-    pointer-events: none;
-    font-size: 25px;
-    z-index: 20;
-    animation: burst 1.8s ease-out forwards;
-}
-
-@keyframes burst {
-    0% {
-        opacity: 1;
-        transform: translate(0,0) scale(.5);
-    }
-    100% {
-        opacity: 0;
-        transform: translate(var(--x),var(--y)) scale(1.5);
-    }
-}
-
-.butterfly {
-    position: fixed;
-    font-size: 30px;
-    pointer-events: none;
-    z-index: 5;
-    animation: fly 7s linear forwards;
-}
-
-@keyframes fly {
-    0% {
-        transform: translate(0,0) rotate(0deg);
-        opacity: 0;
-    }
-    10% { opacity: 1; }
-    100% {
-        transform: translate(var(--x),var(--y)) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(100px, 180px));
-    gap: 12px;
-    margin: 15px;
-}
-
-.gallery img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border: 4px solid white;
-    border-radius: 12px;
-    box-shadow: 0 0 15px #ff9bdb;
-}
-
-.letter {
-    max-width: 650px;
-    padding: 25px;
-    border: 1px solid #ffc7e9;
-    border-radius: 20px;
-    background: rgba(255,255,255,.09);
-    box-shadow: 0 0 30px #d36ebc;
-}
-
-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
-
-#s7 > *:not(canvas) {
-    z-index: 2;
-}
-
-@media(max-width: 500px) {
-    #target {
-        transform: scale(.85);
-    }
-    .gallery img {
-        height: 120px;
-    }
+@media(max-height:650px){
+ .heart{font-size:70px}
+ h1{margin:6px}
+ p{line-height:1.45}
+ button{margin-top:12px;padding:11px 22px}
+ .gallery img{height:95px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- SCENE 1 -->
 <section class="scene active" id="s1">
-    <div class="heart">💗</div>
-    <h1>For My Qtpie</h1>
-    <p>A little world made with love, just for you. 🦋</p>
-    <button onclick="go(2)">Open Your Surprise ✨</button>
+ <div class="small">A little world made with love</div>
+ <div class="heart">💗</div>
+ <h1>For My Qtpie</h1>
+ <p>Some surprises are too special to be ordinary...</p>
+ <p>So I made a magical world just for you. 🦋</p>
+ <button type="button" id="startButton">Open Your Surprise ✨</button>
 </section>
 
-<!-- SCENE 2 -->
 <section class="scene" id="s2">
-    <h1>Something Magical...</h1>
-    <p>Every beautiful story begins with a little spark.</p>
-
-    <div id="target">
-        <div id="arrow">➶</div>
-        <div id="heartTarget">❤️</div>
-    </div>
-
-    <button id="wishButton" onclick="explodeHeart()">Make a Wish 💫</button>
+ <div class="small">Chapter One</div>
+ <h1>Something Magical...</h1>
+ <p>Every beautiful story begins with a little spark.</p>
+ <div id="target">
+  <div id="arrow">➶</div>
+  <div id="heartTarget">❤️</div>
+ </div>
+ <p>Make a wish and let the magic begin.</p>
+ <button type="button" id="wishButton">Make a Wish 💫</button>
 </section>
 
-<!-- SCENE 3 -->
 <section class="scene" id="s3">
-    <div class="heart">🦋</div>
-    <h1>And Just Like Magic...</h1>
-    <p>One little heart became a thousand beautiful butterflies.</p>
-    <p>May happiness always find its way to you. 💙</p>
-    <button onclick="go(4)">Continue Our Story 💕</button>
+ <div class="heart">🦋</div>
+ <h1>And Just Like Magic...</h1>
+ <p>One little heart became a thousand beautiful butterflies.</p>
+ <p>May happiness always find its way to you.</p>
+ <h2>Keep Shining, Qtpie 💙</h2>
+ <button type="button" data-next="4">Continue Our Story 💕</button>
 </section>
 
-<!-- SCENE 4 -->
 <section class="scene" id="s4">
-    <div class="heart">🎂</div>
-    <h1>Happy Birthday, Qtpie!</h1>
-    <h2>✨ A Day As Special As You ✨</h2>
-    <p>May your smile shine brighter, your dreams grow bigger, and your heart always find reasons to be happy.</p>
-    <button onclick="go(5)">Our Little Memories 📸</button>
+ <div class="heart">🎂</div>
+ <div class="small">Today is all about you</div>
+ <h1>Happy Birthday!</h1>
+ <h2>My Dear Qtpie ❤️</h2>
+ <p>May your smile shine brighter, your dreams grow bigger, and your heart always find reasons to be happy.</p>
+ <p>You deserve all the beautiful things life has to offer.</p>
+ <button type="button" data-next="5">Our Little Memories 📸</button>
 </section>
 
-<!-- SCENE 5 -->
 <section class="scene" id="s5">
-    <h1>Beautiful Memories</h1>
-    <p>Every picture holds a little piece of happiness. ❤️</p>
-
-    <div class="gallery">
-        <img src="https://placehold.co/400x400/ffc1df/632d65?text=Memory+1" alt="Memory 1">
-        <img src="https://placehold.co/400x400/c1d9ff/34336b?text=Memory+2" alt="Memory 2">
-        <img src="https://placehold.co/400x400/eac6ff/632d65?text=Memory+3" alt="Memory 3">
-        <img src="https://placehold.co/400x400/ffcce8/632d65?text=Memory+4" alt="Memory 4">
-    </div>
-
-    <button onclick="go(6)">A Little Letter 💌</button>
+ <div class="small">Little moments, endless memories</div>
+ <h1>Our Memories 📸</h1>
+ <p>Every picture holds a little piece of happiness.</p>
+ <div class="gallery">
+  <img src="https://placehold.co/400x400/ffc1df/632d65?text=Memory+1" alt="Memory 1">
+  <img src="https://placehold.co/400x400/c1d9ff/34336b?text=Memory+2" alt="Memory 2">
+  <img src="https://placehold.co/400x400/eac6ff/632d65?text=Memory+3" alt="Memory 3">
+  <img src="https://placehold.co/400x400/ffcce8/632d65?text=Memory+4" alt="Memory 4">
+ </div>
+ <button type="button" data-next="6">A Little Letter 💌</button>
 </section>
 
-<!-- SCENE 6 -->
 <section class="scene" id="s6">
-    <h1>Just For You 💌</h1>
-
-    <div class="letter">
-        <p>
-            Dear Qtpie,
-        </p>
-        <p>
-            Some people make ordinary days feel magical.
-            You are one of those rare people.
-        </p>
-        <p>
-            I hope this new chapter brings you endless
-            smiles, beautiful surprises, unforgettable
-            memories and everything your heart wishes for.
-        </p>
-        <p>
-            Keep shining, keep smiling and never stop
-            being the wonderful person you are.
-        </p>
-        <h2>With lots of love ❤️</h2>
-    </div>
-
-    <button onclick="go(7)">One More Surprise 🎆</button>
+ <div class="small">Words from the heart</div>
+ <h1>A Little Letter 💌</h1>
+ <div class="letter">
+  <h2>Dear Qtpie,</h2>
+  <p>Some people make ordinary days feel magical. You are one of those rare people.</p>
+  <p>I hope this new chapter brings you endless smiles, beautiful surprises, unforgettable memories and everything your heart wishes for.</p>
+  <p>May every sunrise bring you hope, every sunset bring you peace, and every new day give you another reason to smile.</p>
+  <p>Keep shining, keep smiling and never stop being the wonderful person you are.</p>
+  <h2>With lots of love ❤️</h2>
+ </div>
+ <button type="button" data-next="7">One More Surprise 🎆</button>
 </section>
 
-<!-- SCENE 7 -->
 <section class="scene" id="s7">
-    <canvas id="fireworks"></canvas>
-    <h1>Welcome 2027! 🎆</h1>
-    <div class="heart">✨</div>
-    <h2>A New Year, New Dreams</h2>
-    <p>May this year bring you love, laughter, success and countless magical moments.</p>
-    <button onclick="go(8)">The Final Surprise 💖</button>
+ <canvas id="fireworks"></canvas>
+ <div class="small">A brand-new chapter begins</div>
+ <h1>Welcome 2027!</h1>
+ <div class="heart">✨</div>
+ <h2>A New Year, New Dreams</h2>
+ <p>May this year bring you love, laughter, success and countless magical moments.</p>
+ <p>May all your little wishes turn into beautiful realities.</p>
+ <button type="button" data-next="8">The Final Surprise 💖</button>
 </section>
 
-<!-- SCENE 8 -->
 <section class="scene" id="s8">
-    <div class="heart">💖</div>
-    <h1>For You, Qtpie ❤️</h1>
-    <p>No matter how many pages life turns, I hope we keep creating beautiful memories.</p>
-    <h2>Stay magical, Qtpie! 🦋</h2>
-    <p>Happy Birthday & Happy New Year 2027!</p>
-    <button onclick="go(1)">Replay Our Magic 🔁</button>
+ <div class="heart">💖</div>
+ <div class="small">One last thing...</div>
+ <h1>For You, Qtpie ❤️</h1>
+ <p>No matter how many pages life turns, I hope we keep creating beautiful memories.</p>
+ <h2>Stay Magical, Qtpie! 🦋</h2>
+ <p>Happy Birthday & Happy New Year 2027!</p>
+ <p>With love, always. 💗</p>
+ <button type="button" data-next="1">Replay Our Magic 🔁</button>
 </section>
 
 <script>
-let currentScene = 1;
-let fireworksTimer = null;
+(function(){
 
-function go(number) {
-    document.querySelectorAll(".scene").forEach(scene => {
-        scene.classList.remove("active");
+ const scenes = document.querySelectorAll(".scene");
+ const target = document.getElementById("target");
+ const arrow = document.getElementById("arrow");
+ const heart = document.getElementById("heartTarget");
+ const wishButton = document.getElementById("wishButton");
+
+ let current = 1;
+ let busy = false;
+ let animation = null;
+ let particles = [];
+
+ function showScene(number){
+  const next = document.getElementById("s" + number);
+  if(!next) return;
+
+  if(animation){
+   cancelAnimationFrame(animation);
+   animation = null;
+  }
+
+  scenes.forEach(s => s.classList.remove("active"));
+  current = number;
+  next.classList.add("active");
+
+  if(number === 7) startFireworks();
+ }
+
+ document.getElementById("startButton").addEventListener("click",function(){
+  showScene(2);
+ });
+
+ document.querySelectorAll("[data-next]").forEach(button=>{
+  button.addEventListener("click",function(){
+   showScene(Number(this.dataset.next));
+  });
+ });
+
+ wishButton.addEventListener("click",explodeHeart);
+
+ function explodeHeart(){
+  if(busy) return;
+  busy = true;
+  wishButton.disabled = true;
+
+  target.classList.add("shooting");
+
+  setTimeout(()=>{
+   const r = heart.getBoundingClientRect();
+   const x = r.left + r.width/2;
+   const y = r.top + r.height/2;
+
+   heart.style.visibility = "hidden";
+
+   for(let i=0;i<30;i++){
+    const b = document.createElement("div");
+    b.className = "burst";
+    b.textContent = i%2 ? "💕" : "💗";
+
+    const angle = Math.random()*Math.PI*2;
+    const distance = 80 + Math.random()*180;
+
+    b.style.left = x+"px";
+    b.style.top = y+"px";
+    b.style.setProperty("--x",Math.cos(angle)*distance+"px");
+    b.style.setProperty("--y",Math.sin(angle)*distance+"px");
+
+    document.body.appendChild(b);
+
+    setTimeout(()=>{if(b.isConnected)b.textContent="🦋"},450);
+    setTimeout(()=>b.remove(),1600);
+   }
+
+   createButterflies(22);
+
+   setTimeout(()=>{
+    target.classList.remove("shooting");
+    arrow.style.left = "-90px";
+    heart.style.visibility = "visible";
+    wishButton.disabled = false;
+    busy = false;
+    showScene(3);
+   },1700);
+
+  },1100);
+ }
+
+ function createButterflies(count){
+  for(let i=0;i<count;i++){
+   setTimeout(()=>{
+    const b = document.createElement("div");
+    b.className = "butterfly";
+    b.textContent = "🦋";
+    b.style.left = Math.random()*100+"vw";
+    b.style.top = (40+Math.random()*55)+"vh";
+    b.style.setProperty("--x",(Math.random()*500-250)+"px");
+    b.style.setProperty("--y",(-200-Math.random()*350)+"px");
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),6100);
+   },i*90);
+  }
+ }
+
+ function startFireworks(){
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  particles = [];
+
+  let last = 0;
+
+  function burst(){
+   const x = Math.random()*canvas.width;
+   const y = Math.random()*canvas.height*.55;
+   const hue = Math.random()*360;
+
+   for(let i=0;i<45;i++){
+    const angle = Math.PI*2*i/45;
+    const speed = 1+Math.random()*4;
+    particles.push({
+     x:x,y:y,
+     vx:Math.cos(angle)*speed,
+     vy:Math.sin(angle)*speed,
+     life:75,hue:hue
     });
-
-    currentScene = number;
-    document.getElementById("s" + number).classList.add("active");
-
-    if (number === 7) {
-        startFireworks();
-    } else {
-        stopFireworks();
-    }
-}
-
-function explodeHeart() {
-    const arrow = document.getElementById("arrow");
-    const heart = document.getElementById("heartTarget");
-    const button = document.getElementById("wishButton");
-
-    button.disabled = true;
-    arrow.classList.add("arrow-hit");
-
-    setTimeout(() => {
-        const rect = heart.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-
-        heart.style.visibility = "hidden";
-
-        for (let i = 0; i < 24; i++) {
-            const item = document.createElement("div");
-            item.className = "burst";
-            item.textContent = i % 2 === 0 ? "💗" : "💕";
-
-            const angle = Math.random() * Math.PI * 2;
-            const distance = 80 + Math.random() * 170;
-
-            item.style.left = centerX + "px";
-            item.style.top = centerY + "px";
-            item.style.setProperty("--x", Math.cos(angle) * distance + "px");
-            item.style.setProperty("--y", Math.sin(angle) * distance + "px");
-
-            document.body.appendChild(item);
-
-            setTimeout(() => {
-                item.textContent = "🦋";
-            }, 450);
-
-            setTimeout(() => item.remove(), 1900);
-        }
-
- lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Qtpie ❤️</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    font-family: Georgia, serif;
-    background: #100d2b;
-    color: white;
-}
-
-.scene {
-    display: none;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    min-height: 100dvh;
-    overflow: hidden;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 25px;
-    background:
-      radial-gradient(circle at 20% 20%, #604b9b 0%, transparent 40%),
-      radial-gradient(circle at 80% 80%, #bd659d 0%, transparent 40%),
-      linear-gradient(135deg, #11102e, #30204e, #612d62);
-}
-
-.scene.active {
-    display: flex;
-    animation: fadeIn 1s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-h1 {
-    font-size: clamp(2rem, 7vw, 4rem);
-    color: #ffe0f2;
-    text-shadow: 0 0 20px #ff7fc9;
-    margin-bottom: 20px;
-}
-
-h2 {
-    color: #ffd1ed;
-    font-size: clamp(1.4rem, 5vw, 2.5rem);
-    margin: 15px;
-}
-
-p {
-    font-size: clamp(1rem, 3vw, 1.35rem);
-    max-width: 650px;
-    line-height: 1.7;
-    color: #fff0fa;
-    margin: 12px auto;
-}
-
-button {
-    border: 1px solid #ffd5ed;
-    border-radius: 35px;
-    padding: 14px 28px;
-    margin-top: 25px;
-    background: linear-gradient(135deg, #ff80c5, #a58aff);
-    color: white;
-    font-size: 1rem;
-    cursor: pointer;
-    box-shadow: 0 0 20px #e77bc9;
-    transition: .3s;
-}
-
-button:active {
-    transform: scale(.95);
-}
-
-.heart {
-    font-size: 100px;
-    filter: drop-shadow(0 0 20px #ff5ebc);
-    animation: heartbeat 1s infinite;
-}
-
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-}
-
-#target {
-    position: relative;
-    width: 300px;
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#arrow {
-    position: absolute;
-    left: -100px;
-    top: 55px;
-    font-size: 55px;
-    z-index: 3;
-    transform: rotate(0deg);
-}
-
-#heartTarget {
-    font-size: 100px;
-    filter: drop-shadow(0 0 20px #ff62bd);
-}
-
-.arrow-hit {
-    animation: arrowHit 1.2s ease-in forwards;
-}
-
-@keyframes arrowHit {
-    0% { left: -100px; }
-    80% { left: 110px; }
-    100% { left: 110px; }
-}
-
-.burst {
-    position: fixed;
-    pointer-events: none;
-    font-size: 25px;
-    z-index: 20;
-    animation: burst 1.8s ease-out forwards;
-}
-
-@keyframes burst {
-    0% {
-        opacity: 1;
-        transform: translate(0,0) scale(.5);
-    }
-    100% {
-        opacity: 0;
-        transform: translate(var(--x),var(--y)) scale(1.5);
-    }
-}
-
-.butterfly {
-    position: fixed;
-    font-size: 30px;
-    pointer-events: none;
-    z-index: 5;
-    animation: fly 7s linear forwards;
-}
-
-@keyframes fly {
-    0% {
-        transform: translate(0,0) rotate(0deg);
-        opacity: 0;
-    }
-    10% { opacity: 1; }
-    100% {
-        transform: translate(var(--x),var(--y)) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(100px, 180px));
-    gap: 12px;
-    margin: 15px;
-}
-
-.gallery img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border: 4px solid white;
-    border-radius: 12px;
-    box-shadow: 0 0 15px #ff9bdb;
-}
-
-.letter {
-    max-width: 650px;
-    padding: 25px;
-    border: 1px solid #ffc7e9;
-    border-radius: 20px;
-    background: rgba(255,255,255,.09);
-    box-shadow: 0 0 30px #d36ebc;
-}
-
-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
-
-#s7 > *:not(canvas) {
-    z-index: 2;
-}
-
-@media(max-width: 500px) {
-    #target {
-        transform: scale(.85);
-    }
-    .gallery img {
-        height: 120px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<!-- SCENE 1 -->
-<section class="scene active" id="s1">
-    <div class="heart">💗</div>
-    <h1>For My Qtpie</h1>
-    <p>A little world made with love, just for you. 🦋</p>
-    <button onclick="go(2)">Open Your Surprise ✨</button>
-</section>
-
-<!-- SCENE 2 -->
-<section class="scene" id="s2">
-    <h1>Something Magical...</h1>
-    <p>Every beautiful story begins with a little spark.</p>
-
-    <div id="target">
-        <div id="arrow">➶</div>
-        <div id="heartTarget">❤️</div>
-    </div>
-
-    <button id="wishButton" onclick="explodeHeart()">Make a Wish 💫</button>
-</section>
-
-<!-- SCENE 3 -->
-<section class="scene" id="s3">
-    <div class="heart">🦋</div>
-    <h1>And Just Like Magic...</h1>
-    <p>One little heart became a thousand beautiful butterflies.</p>
-    <p>May happiness always find its way to you. 💙</p>
-    <button onclick="go(4)">Continue Our Story 💕</button>
-</section>
-
-<!-- SCENE 4 -->
-<section class="scene" id="s4">
-    <div class="heart">🎂</div>
-    <h1>Happy Birthday, Qtpie!</h1>
-    <h2>✨ A Day As Special As You ✨</h2>
-    <p>May your smile shine brighter, your dreams grow bigger, and your heart always find reasons to be happy.</p>
-    <button onclick="go(5)">Our Little Memories 📸</button>
-</section>
-
-<!-- SCENE 5 -->
-<section class="scene" id="s5">
-    <h1>Beautiful Memories</h1>
-    <p>Every picture holds a little piece of happiness. ❤️</p>
-
-    <div class="gallery">
-        <img src="https://placehold.co/400x400/ffc1df/632d65?text=Memory+1" alt="Memory 1">
-        <img src="https://placehold.co/400x400/c1d9ff/34336b?text=Memory+2" alt="Memory 2">
-        <img src="https://placehold.co/400x400/eac6ff/632d65?text=Memory+3" alt="Memory 3">
-        <img src="https://placehold.co/400x400/ffcce8/632d65?text=Memory+4" alt="Memory 4">
-    </div>
-
-    <button onclick="go(6)">A Little Letter 💌</button>
-</section>
-
-<!-- SCENE 6 -->
-<section class="scene" id="s6">
-    <h1>Just For You 💌</h1>
-
-    <div class="letter">
-        <p>
-            Dear Qtpie,
-        </p>
-        <p>
-            Some people make ordinary days feel magical.
-            You are one of those rare people.
-        </p>
-        <p>
-            I hope this new chapter brings you endless
-            smiles, beautiful surprises, unforgettable
-            memories and everything your heart wishes for.
-        </p>
-        <p>
-            Keep shining, keep smiling and never stop
-            being the wonderful person you are.
-        </p>
-        <h2>With lots of love ❤️</h2>
-    </div>
-
-    <button onclick="go(7)">One More Surprise 🎆</button>
-</section>
-
-<!-- SCENE 7 -->
-<section class="scene" id="s7">
-    <canvas id="fireworks"></canvas>
-    <h1>Welcome 2027! 🎆</h1>
-    <div class="heart">✨</div>
-    <h2>A New Year, New Dreams</h2>
-    <p>May this year bring you love, laughter, success and countless magical moments.</p>
-    <button onclick="go(8)">The Final Surprise 💖</button>
-</section>
-
-<!-- SCENE 8 -->
-<section class="scene" id="s8">
-    <div class="heart">💖</div>
-    <h1>For You, Qtpie ❤️</h1>
-    <p>No matter how many pages life turns, I hope we keep creating beautiful memories.</p>
-    <h2>Stay magical, Qtpie! 🦋</h2>
-    <p>Happy Birthday & Happy New Year 2027!</p>
-    <button onclick="go(1)">Replay Our Magic 🔁</button>
-</section>
-
-<script>
-let currentScene = 1;
-let fireworksTimer = null;
-
-function go(number) {
-    document.querySelectorAll(".scene").forEach(scene => {
-        scene.classList.remove("active");
-    });
-
-    currentScene = number;
-    document.getElementById("s" + number).classList.add("active");
-
-    if (number === 7) {
-        startFireworks();
-    } else {
-        stopFireworks();
-    }
-}
-
-function explodeHeart() {
-    const arrow = document.getElementById("arrow");
-    const heart = document.getElementById("heartTarget");
-    const button = document.getElementById("wishButton");
-
-    button.disabled = true;
-    arrow.classList.add("arrow-hit");
-
-    setTimeout(() => {
-        const rect = heart.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-
-        heart.style.visibility = "hidden";
-
-        for (let i = 0; i < 24; i++) {
-            const item = document.createElement("div");
-            item.className = "burst";
-            item.textContent = i % 2 === 0 ? "💗" : "💕";
-
-            const angle = Math.random() * Math.PI * 2;
-            const distance = 80 + Math.random() * 170;
-
-            item.style.left = centerX + "px";
-            item.style.top = centerY + "px";
-            item.style.setProperty("--x", Math.cos(angle) * distance + "px");
-            item.style.setProperty("--y", Math.sin(angle) * distance + "px");
-
-            document.body.appendChild(item);
-
-            setTimeout(() => {
-                item.textContent = "🦋";
-            }, 450);
-
-            setTimeout(() => item.remove(), 1900);
-        }
-
-        makeButterflies();
-
-        setTimeout(() => {
-            arrow.classList.remove("arrow-hit");
-            arrow.style.left = "-100px";
-            heart.style.visibility = "visible";
-            button.disabled = false;
-            go(3);
-        }, 1400);
-
-    }, 1200);
-}
-
-function makeButterflies() {
-    for (let i = 0; i < 18; i++) {
-        setTimeout(() => {
-            const butterfly = document.createElement("div");
-            butterfly.className = "butterfly";
-            butterfly.textContent = "🦋";
-
-            butterfly.style.left = Math.random() * 100 + "vw";
-            butterfly.style.top = Math.random() * 100 + "vh";
-            butterfly.style.setProperty("--x", (Math.random() * 500 - 250) + "px");
-            butterfly.style.setProperty("--y", (-150 - Math.random() * 500) + "px");
-
-            document.body.appendChild(butterfly);
-
-            setTimeout(() => butterfly.remove(), 7200);
-        }, i * 120);
-    }
-}
-
-function startFireworks() {
-    stopFireworks();
-
-    const canvas = document.getElementById("fireworks");
-    const ctx = canvas.getContext("2d");
-
-    function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-
-    resize();
-
-    const particles = [];
-
-    function burst() {
-        const x = Math.random() * canvas.width;
-        const y = Math.random() * canvas.height * .65;
-        const hue = Math.random() * 360;
-
-        for (let i = 0; i < 45; i++) {
-            const angle = Math.PI * 2 * i / 45;
-            const speed = 1 + Math.random() * 4;
-
-            particles.push({
-                x, y,
-                vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed,
-                life: 80,
-                hue
-            });
-        }
-    }
-
-    function draw() {
-        if (currentScene !== 7) return;
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        if (Math.random() < .07) burst();
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-            const p = particles[i];
-
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += .025;
-            p.life--;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-            ctx.fillStyle = `hsla(${p.hue},100%,70%,${p.life / 80})`;
-            ctx.fill();
-
-            if (p.life <= 0) particles.splice(i, 1);
-        }
-    }
-
-    fireworksTimer = setInterval(draw, 25);
-}
-
-function stopFireworks() {
-    if (fireworksTimer) {
-        clearInterval(fireworksTimer);
-        fireworksTimer = null;
-    }
-
-    const canvas = document.getElementById("fireworks");
-    if (canvas) {
-        const ctx = canvas.getContext("2d");
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-}
+   }
+  }
+
+  function draw(time){
+   if(current!==7) return;
+
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+
+   if(time-last>750){
+    burst();
+    last=time;
+   }
+
+   for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=.025;
+    p.life--;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.life/75})`;
+    ctx.fill();
+
+    if(p.life<=0) particles.splice(i,1);
+   }
+
+   animation=requestAnimationFrame(draw);
+  }
+
+  animation=requestAnimationFrame(draw);
+ }
+
+ window.addEventListener("resize",function(){
+  const canvas=document.getElementById("fireworks");
+  if(current===7){
+   canvas.width=window.innerWidth;
+   canvas.height=window.innerHeight;
+  }
+ });
+
+ // Decorative stars
+ for(let i=0;i<30;i++){
+  const star=document.createElement("div");
+  star.textContent="✦";
+  star.style.position="fixed";
+  star.style.zIndex="1";
+  star.style.pointerEvents="none";
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  star.style.fontSize=(8+Math.random()*13)+"px";
+  star.style.opacity=".5";
+  star.style.animation="beat 3s infinite";
+  document.body.appendChild(star);
+ }
+
+})();
 </script>
 
 </body>
