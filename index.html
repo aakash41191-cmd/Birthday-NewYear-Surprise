@@ -4,138 +4,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise ❤️</title>
+<title>For My Qtpie ❤️</title>
+
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
+ overflow:hidden;
  font-family:Georgia,serif;
+ background:linear-gradient(135deg,#160c32,#482052,#102c55);
  color:white;
- text-align:center;
- background:linear-gradient(135deg,#180b35,#51245f,#123b67);
- min-height:100vh;
- overflow-x:hidden;
 }
-section{
+.scene{
  min-height:100vh;
- padding:75px 20px;
  display:flex;
  flex-direction:column;
- align-items:center;
  justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
 }
-h1{font-size:clamp(35px,8vw,65px)}
-h2{font-size:32px}
-p{font-size:19px;line-height:1.7;max-width:550px}
+h1{font-size:clamp(35px,8vw,55px);color:#ffb5d8}
+p{font-size:19px}
+#heart{
+ font-size:100px;
+ position:relative;
+ animation:beat 1.2s infinite;
+}
+@keyframes beat{
+ 50%{transform:scale(1.15)}
+}
+#arrow{
+ font-size:65px;
+ position:absolute;
+ left:-120px;
+ top:35%;
+ transform:rotate(0deg);
+}
 button{
  border:0;
+ padding:14px 30px;
  border-radius:30px;
- padding:14px 27px;
- margin:10px;
- background:#ff8fc5;
- color:#341139;
+ background:#ff91c7;
+ color:#35143d;
  font-size:17px;
  cursor:pointer;
+ margin-top:25px;
 }
-button:hover{transform:scale(1.06)}
-.heart{font-size:90px;animation:pulse 1.3s infinite}
-@keyframes pulse{50%{transform:scale(1.2)}}
-.card{
- background:#ffffff18;
- border:1px solid #ffffff40;
- padding:30px;
- border-radius:25px;
- max-width:550px;
- width:100%;
- backdrop-filter:blur(10px);
-}
-#answer{min-height:55px;color:#ffd4eb}
-.butterfly{
+.particle{
  position:fixed;
- bottom:-30px;
- animation:fly 9s linear infinite;
  pointer-events:none;
+ font-size:25px;
+ animation:rise 3s forwards;
 }
-@keyframes fly{
- to{transform:translateY(-110vh) rotate(360deg)}
+@keyframes rise{
+ to{transform:translateY(-400px) rotate(360deg);opacity:0}
 }
+#message{opacity:0;transition:2s}
 </style>
 </head>
+
 <body>
+<div class="scene">
+ <h1>For My Qtpie 🦋</h1>
+ <p>A little surprise is waiting for you...</p>
 
-<section>
- <div class="heart">💗</div>
- <h1>A Little Surprise For You</h1>
- <p>Two beautiful celebrations. One special person.
- A little world made just for you.</p>
- <button onclick="show('birthday')">Open Your Surprise ✨</button>
-</section>
-
-<section id="birthday">
- <h1>🎂 Happy Birthday!</h1>
- <div class="heart">💖</div>
- <p>May your life be filled with happiness,
- endless smiles and magical memories.</p>
- <button onclick="show('memories')">Let's Remember ❤️</button>
-</section>
-
-<section id="memories">
- <h2>Our Little Memories 🦋</h2>
- <div class="card">
-  <h2>Remember these moments?</h2>
-  <p>Every little memory has a special place in my heart.</p>
-  <button onclick="question(0)">Next question 💌</button>
-  <h2 id="q">What is your favourite memory with me?</h2>
-  <div id="answer"></div>
-  <button onclick="question(1)">Next ❤️</button>
+ <div style="position:relative;width:220px;height:160px">
+  <div id="arrow">➶</div>
+  <div id="heart">❤️</div>
  </div>
-</section>
 
-<section>
- <h1>🎆 Happy New Year 2027!</h1>
- <p>A new year, new dreams and countless reasons to smile.</p>
- <div class="heart">🦋</div>
- <p>May this year bring you everything your heart wishes for.</p>
- <button onclick="show('final')">One Last Thing 💌</button>
-</section>
+ <button id="start" onclick="startAnimation()">
+ Open Your Surprise 💗
+ </button>
 
-<section id="final">
- <div class="card">
-  <h1>Just For You ❤️</h1>
-  <p>You are a beautiful part of my memories.
-  Thank you for being you. Here's to more smiles,
-  unforgettable moments and wonderful days ahead.</p>
-  <h2>Forever cherish the memories. 🦋</h2>
-  <p>With lots of love 💗</p>
+ <div id="message">
+  <h1>You're Magical! 🦋</h1>
+  <p>And this little world is made just for you.</p>
+  <button onclick="alert('Our beautiful journey begins! ❤️')">
+ Let's Begin ✨
+  </button>
  </div>
-</section>
+</div>
 
 <script>
-function show(id){
- document.getElementById(id).scrollIntoView({
-  behavior:"smooth"
- });
+function startAnimation(){
+ const arrow=document.getElementById("arrow");
+ const heart=document.getElementById("heart");
+ const message=document.getElementById("message");
+ document.getElementById("start").style.display="none";
+
+ arrow.animate([
+  {left:"-120px",transform:"rotate(0deg)"},
+  {left:"80px",transform:"rotate(0deg)"}
+ ],{duration:1100,fill:"forwards",easing:"ease-in"});
+
+ setTimeout(()=>{
+  heart.style.display="none";
+  arrow.style.display="none";
+
+  for(let i=0;i<35;i++){
+   const p=document.createElement("div");
+   p.className="particle";
+   p.innerText="💗";
+   p.style.left="50%";
+   p.style.top="45%";
+   p.style.animationDelay=(Math.random()*.5)+"s";
+   p.style.transform=`translate(${Math.random()*300-150}px,${Math.random()*200-100}px)`;
+   document.body.appendChild(p);
+
+   setTimeout(()=>{
+    p.innerText="🦋";
+   },900);
+   setTimeout(()=>p.remove(),3000);
+  }
+
+  message.style.opacity=1;
+ },1150);
 }
-const questions=[
- "What is your favourite memory with me?",
- "Which moment made you smile the most?",
- "If we could relive one day, which would it be?",
- "What is one thing you want us to do this year?"
-];
-function question(i){
- document.getElementById("q").innerText=questions[i%questions.length];
- document.getElementById("answer").innerHTML=
- '<input placeholder="Your answer..." style="padding:12px;border-radius:12px;border:0;width:90%">';
-}
-setInterval(()=>{
- const b=document.createElement("div");
- b.className="butterfly";
- b.innerText=Math.random()>.5?"🦋":"💗";
- b.style.left=Math.random()*100+"vw";
- b.style.fontSize="25px";
- document.body.appendChild(b);
- setTimeout(()=>b.remove(),9000);
-},700);
 </script>
 </body>
 </html>
