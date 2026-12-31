@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:white;
+ text-align:center;
+ background:linear-gradient(135deg,#180b35,#51245f,#123b67);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+section{
+ min-height:100vh;
+ padding:75px 20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+h1{font-size:clamp(35px,8vw,65px)}
+h2{font-size:32px}
+p{font-size:19px;line-height:1.7;max-width:550px}
+button{
+ border:0;
+ border-radius:30px;
+ padding:14px 27px;
+ margin:10px;
+ background:#ff8fc5;
+ color:#341139;
+ font-size:17px;
+ cursor:pointer;
+}
+button:hover{transform:scale(1.06)}
+.heart{font-size:90px;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.card{
+ background:#ffffff18;
+ border:1px solid #ffffff40;
+ padding:30px;
+ border-radius:25px;
+ max-width:550px;
+ width:100%;
+ backdrop-filter:blur(10px);
+}
+#answer{min-height:55px;color:#ffd4eb}
+.butterfly{
+ position:fixed;
+ bottom:-30px;
+ animation:fly 9s linear infinite;
+ pointer-events:none;
+}
+@keyframes fly{
+ to{transform:translateY(-110vh) rotate(360deg)}
+}
+</style>
+</head>
+<body>
+
+<section>
+ <div class="heart">💗</div>
+ <h1>A Little Surprise For You</h1>
+ <p>Two beautiful celebrations. One special person.
+ A little world made just for you.</p>
+ <button onclick="show('birthday')">Open Your Surprise ✨</button>
+</section>
+
+<section id="birthday">
+ <h1>🎂 Happy Birthday!</h1>
+ <div class="heart">💖</div>
+ <p>May your life be filled with happiness,
+ endless smiles and magical memories.</p>
+ <button onclick="show('memories')">Let's Remember ❤️</button>
+</section>
+
+<section id="memories">
+ <h2>Our Little Memories 🦋</h2>
+ <div class="card">
+  <h2>Remember these moments?</h2>
+  <p>Every little memory has a special place in my heart.</p>
+  <button onclick="question(0)">Next question 💌</button>
+  <h2 id="q">What is your favourite memory with me?</h2>
+  <div id="answer"></div>
+  <button onclick="question(1)">Next ❤️</button>
+ </div>
+</section>
+
+<section>
+ <h1>🎆 Happy New Year 2027!</h1>
+ <p>A new year, new dreams and countless reasons to smile.</p>
+ <div class="heart">🦋</div>
+ <p>May this year bring you everything your heart wishes for.</p>
+ <button onclick="show('final')">One Last Thing 💌</button>
+</section>
+
+<section id="final">
+ <div class="card">
+  <h1>Just For You ❤️</h1>
+  <p>You are a beautiful part of my memories.
+  Thank you for being you. Here's to more smiles,
+  unforgettable moments and wonderful days ahead.</p>
+  <h2>Forever cherish the memories. 🦋</h2>
+  <p>With lots of love 💗</p>
+ </div>
+</section>
+
+<script>
+function show(id){
+ document.getElementById(id).scrollIntoView({
+  behavior:"smooth"
+ });
+}
+const questions=[
+ "What is your favourite memory with me?",
+ "Which moment made you smile the most?",
+ "If we could relive one day, which would it be?",
+ "What is one thing you want us to do this year?"
+];
+function question(i){
+ document.getElementById("q").innerText=questions[i%questions.length];
+ document.getElementById("answer").innerHTML=
+ '<input placeholder="Your answer..." style="padding:12px;border-radius:12px;border:0;width:90%">';
+}
+setInterval(()=>{
+ const b=document.createElement("div");
+ b.className="butterfly";
+ b.innerText=Math.random()>.5?"🦋":"💗";
+ b.style.left=Math.random()*100+"vw";
+ b.style.fontSize="25px";
+ document.body.appendChild(b);
+ setTimeout(()=>b.remove(),9000);
+},700);
+</script>
+</body>
+</html>
